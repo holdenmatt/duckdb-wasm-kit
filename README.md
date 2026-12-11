@@ -7,10 +7,15 @@ Hooks and utilities to make it easier to use
 
 ```bash
 npm install duckdb-wasm-kit
-npm install @duckdb/duckdb-wasm
+npm install @duckdb/duckdb-wasm apache-arrow@17
 ```
 
-Note: duckdb-wasm is a peer dependency, so you can control what version you want to use.
+Note: duckdb-wasm and apache-arrow are peer dependencies, so you can control which versions you use.
+
+Install the apache-arrow major version that your duckdb-wasm version depends on (currently 17,
+see `npm view @duckdb/duckdb-wasm dependencies`). duckdb-wasm depends on apache-arrow directly, so
+a different version installs a second copy, and Arrow tables from one copy don't type-check or
+behave reliably with the other.
 
 ## useDuckDb hook
 
@@ -210,6 +215,7 @@ Found a bug? Please [submit an issue](https://github.com/holdenmatt/duckdb-wasm-
 [Ramon Vermeulen](https://github.com/ramonvermeulen)
 
 ## Changelog
+- Dec 11, 2026: Require apache-arrow 17, the version duckdb-wasm depends on (0.2.0)
 - Sep 3, 2024: Make duckdb-wasm a peer dependency
 - Jun 5, 2024: Upgrade to duckdb-wasm 1.28.1-dev211.0 (using duckdb 1.0)
 - Mar 5, 2024: Upgrade to duckdb-wasm 1.28.1-dev159.0 and apache-arrow 15.0.0
